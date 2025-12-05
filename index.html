@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>online Carft Website</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <!-- Navbar Start -->
+    <div class="container-fluid">
+      <div
+        class="d-flex justify-content-between align-items-center mt-4 pb-4 me-2 ms-2 border-bottom"
+      >
+        <div>
+          <!-- navbar collapse btn for smaller screen -->
+          <button
+            class="navbar-toggler custom-navbar-toggler-btn"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-list"
+              viewBox="0 0 16 16"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
+              />
+            </svg>
+          </button>
+
+          <!-- Search button -->
+          <button
+            class="btn"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#navbar-search-container"
+            aria-controls="navbar-search-container"
+            aria-label="Toggle navigation"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-search"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"
+              />
+            </svg>
+          </button>
+
+          <!-- Search container -->
+          <div
+            class="offcanvas offcanvas-start"
+            tabindex="-1"
+            id="navbar-search-container"
+            aria-labelledby="offcanvasNavbarLabel"
+          >
+            <div class="offcanvas-header">
+              
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="offcanvas-body">
+              
+              <form class="d-flex mt-3" role="search">
+                <input
+                  class="form-control me-2"
+                  type="search"
+                  placeholder="Search"
+                  aria-label="Search"
+                />
+                <button class="btn btn-outline-success" type="submit">
+                  Search
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <a class="navbar-brand" href="#"
+          ><img src="./images/logo.png" alt="logo"
+        /></a>
+
+        <div>
+          <!-- Cart button -->
+          <button
+            class="btn"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#navbar-cart-container"
+            aria-controls="navbar-cart-container"
+            aria-label="Toggle navigation"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-cart"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"
+              />
+            </svg>
+          </button>
+
+          <!-- Cart container -->
+          <div
+            class="offcanvas offcanvas-end"
+            tabindex="-1"
+            id="navbar-cart-container"
+            aria-labelledby="offcanvasNavbarLabel"
+          >
+            <div class="offcanvas-header">
+              <h5 class="offcanvas-title" id="offcanvasNavbarLabel">
+                Cart
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="offcanvas-body">
+              <div class="d-flex align-items-center justify-content-center flex-column p-5">
+                <h4 class="mb-4">Your cart is empty</h4>
+                <a class="btn btn-secondary" href="./products.html">Start Shopping</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav
+      class="navbar navbar-expand-lg border-bottom"
+      style="background-color: #fff"
+    >
+      <div class="container-fluid">
+        <div
+          class="collapse navbar-collapse justify-content-center"
+          id="navbarSupportedContent"
+        >
+          <ul class="navbar-nav mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link navbar-link" href="./index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link navbar-link" href="./products.html">Products</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link navbar-link" href="./about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link navbar-link" href="./contact.html">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <div
+      id="carouselExampleInterval"
+      class="carousel slide"
+      data-bs-ride="carousel"
+    >
+      <div class="carousel-inner">
+        <div class="carousel-item active" data-bs-interval="10000">
+          <img
+            src="./images/home-slider/02.png"
+            class="d-block w-100"
+            alt="home-slider-images"
+          />
+        </div>
+        <div class="carousel-item" data-bs-interval="2000">
+          <img
+            src="./images/home-slider/03.png"
+            class="d-block w-100"
+            alt="home-slider-images"
+          />
+        </div>
+        <div class="carousel-item">
+          <img
+            src="./images/home-slider/05.png"
+            class="d-block w-100"
+            alt="home-slider-images"
+          />
+        </div>
+        <div class="carousel-item">
+          <img
+            src="./images/home-slider/Home_page_Banner.png"
+            class="d-block w-100"
+            alt="home-slider-images"
+          />
+        </div>
+      </div>
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#carouselExampleInterval"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#carouselExampleInterval"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <div class="container p-5">
+      <p class="h1 mb-5 text-center">Best Selling Collection</p>
+      <div class="selling-collection-image-container">
+        <a class="item1" href="#">
+          <img
+            src="./images/best-selling-collection/5_39533b03-8e98-4d89-a854-053992ee3b2e_1000x1000.png"
+            class="img-fluid img1"
+            alt="best-selling-collection-images"
+          />
+          <img
+            src="./images/best-selling-collection/5-_1X1_5f5dc86c-1841-434c-8921-f6c4b15114d8_1000x1000.webp"
+            class="img-fluid img2"
+            alt="best-selling-collection-images"
+          />
+        </a>
+
+        <a href="#">
+          <img
+            src="./images/best-selling-collection/1_77075801-4097-4a0e-87df-eccc8ddbaaac_1000x1000.png"
+            class="img-fluid"
+            alt="best-selling-collection-images"
+          />
+        </a>
+
+        <a href="#">
+          <img
+            src="./images/best-selling-collection/2_9ed91494-b8b4-4fd3-a219-3eae425cfbd8_1000x1000.png"
+            class="img-fluid"
+            alt="best-selling-collection-images"
+          />
+        </a>
+
+        <a href="#">
+          <img
+            src="./images/best-selling-collection/3_5fe26583-0e08-4018-bbc4-037986af2fba_1000x1000.png"
+            class="img-fluid"
+            alt="best-selling-collection-images"
+          />
+        </a>
+
+        <a href="#">
+          <img
+            src="./images//best-selling-collection/4_3971c379-74c7-4b31-843b-548b8c71b8a7_1000x1000.png"
+            class="img-fluid"
+            alt="best-selling-collection-images"
+          />
+        </a>
+      </div>
+    </div>
+
+    <!-- <div class="container mt-3">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="card" style="width: 18rem">
+            <img src="./images/1.png" class="card-img-top" alt="..." />
+            <div class="card-body">
+              <h5 class="card-title">Card title</h5>
+              <p class="card-text">Some quick example text to content.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card" style="width: 18rem">
+            <img src="./images/1.png" class="card-img-top" alt="..." />
+            <div class="card-body">
+              <h5 class="card-title">Card title</h5>
+              <p class="card-text">Some quick bulk of the card's content.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card" style="width: 18rem">
+            <img src="./images/1.png" class="card-img-top" alt="..." />
+            <div class="card-body">
+              <h5 class="card-title">Card title</h5>
+              <p class="card-text">
+                Some quick example gxhxdf the card's content.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card" style="width: 18rem">
+            <img src="./images/1.png" class="card-img-top" alt="..." />
+            <div class="card-body">
+              <h5 class="card-title">Card title</h5>
+              <p class="card-text">Some up the bulk of the card's content.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card text-bg-dark">
+        <img src="./images/6.png" class="card-img" alt="..." />
+        <div class="card-img-overlay">
+          <h5 class="card-title">Card title</h5>
+          <p class="card-text">
+            This is a wider card with supporting text below as a natural lead-in
+            to additional content. This content is a little bit longer.
+          </p>
+          <p class="card-text"><small>Last updated 3 mins ago</small></p>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer">
+      <div class="row">
+        <div class="col-sm-12 col-lg-4 col-md-6 mb-5">
+          <img
+            src="./images/Logo_White.png"
+            class="img-fluid logo mb-4"
+            alt="Logo_White"
+          />
+          <div class="contact-grid mb-4">
+            <div class="text-end">
+              <svg
+                width="22px"
+                height="22px"
+                viewBox="-2.73 0 1225.016 1225.016"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                fill="#000000"
+              >
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g
+                  id="SVGRepo_tracerCarrier"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></g>
+                <g id="SVGRepo_iconCarrier">
+                  <path
+                    fill="#E0E0E0"
+                    d="M1041.858 178.02C927.206 63.289 774.753.07 612.325 0 277.617 0 5.232 272.298 5.098 606.991c-.039 106.986 27.915 211.42 81.048 303.476L0 1225.016l321.898-84.406c88.689 48.368 188.547 73.855 290.166 73.896h.258.003c334.654 0 607.08-272.346 607.222-607.023.056-162.208-63.052-314.724-177.689-429.463zm-429.533 933.963h-.197c-90.578-.048-179.402-24.366-256.878-70.339l-18.438-10.93-191.021 50.083 51-186.176-12.013-19.087c-50.525-80.336-77.198-173.175-77.16-268.504.111-278.186 226.507-504.503 504.898-504.503 134.812.056 261.519 52.604 356.814 147.965 95.289 95.36 147.728 222.128 147.688 356.948-.118 278.195-226.522 504.543-504.693 504.543z"
+                  ></path>
+                  <linearGradient
+                    id="a"
+                    gradientUnits="userSpaceOnUse"
+                    x1="609.77"
+                    y1="1190.114"
+                    x2="609.77"
+                    y2="21.084"
+                  >
+                    <stop offset="0" stop-color="#20b038"></stop>
+                    <stop offset="1" stop-color="#60d66a"></stop>
+                  </linearGradient>
+                  <path
+                    fill="url(#a)"
+                    d="M27.875 1190.114l82.211-300.18c-50.719-87.852-77.391-187.523-77.359-289.602.133-319.398 260.078-579.25 579.469-579.25 155.016.07 300.508 60.398 409.898 169.891 109.414 109.492 169.633 255.031 169.57 409.812-.133 319.406-260.094 579.281-579.445 579.281-.023 0 .016 0 0 0h-.258c-96.977-.031-192.266-24.375-276.898-70.5l-307.188 80.548z"
+                  ></path>
+                  <image
+                    overflow="visible"
+                    opacity=".08"
+                    width="682"
+                    height="639"
+                    xlink:href="FCC0802E2AF8A915.png"
+                    transform="translate(270.984 291.372)"
+                  ></image>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    fill="#FFF"
+                    d="M462.273 349.294c-11.234-24.977-23.062-25.477-33.75-25.914-8.742-.375-18.75-.352-28.742-.352-10 0-26.25 3.758-39.992 18.766-13.75 15.008-52.5 51.289-52.5 125.078 0 73.797 53.75 145.102 61.242 155.117 7.5 10 103.758 166.266 256.203 226.383 126.695 49.961 152.477 40.023 179.977 37.523s88.734-36.273 101.234-71.297c12.5-35.016 12.5-65.031 8.75-71.305-3.75-6.25-13.75-10-28.75-17.5s-88.734-43.789-102.484-48.789-23.75-7.5-33.75 7.516c-10 15-38.727 48.773-47.477 58.773-8.75 10.023-17.5 11.273-32.5 3.773-15-7.523-63.305-23.344-120.609-74.438-44.586-39.75-74.688-88.844-83.438-103.859-8.75-15-.938-23.125 6.586-30.602 6.734-6.719 15-17.508 22.5-26.266 7.484-8.758 9.984-15.008 14.984-25.008 5-10.016 2.5-18.773-1.25-26.273s-32.898-81.67-46.234-111.326z"
+                  ></path>
+                  <path
+                    fill="#FFF"
+                    d="M1036.898 176.091C923.562 62.677 772.859.185 612.297.114 281.43.114 12.172 269.286 12.039 600.137 12 705.896 39.633 809.13 92.156 900.13L7 1211.067l318.203-83.438c87.672 47.812 186.383 73.008 286.836 73.047h.255.003c330.812 0 600.109-269.219 600.25-600.055.055-160.343-62.328-311.108-175.649-424.53zm-424.601 923.242h-.195c-89.539-.047-177.344-24.086-253.93-69.531l-18.227-10.805-188.828 49.508 50.414-184.039-11.875-18.867c-49.945-79.414-76.312-171.188-76.273-265.422.109-274.992 223.906-498.711 499.102-498.711 133.266.055 258.516 52 352.719 146.266 94.195 94.266 146.031 219.578 145.992 352.852-.118 274.999-223.923 498.749-498.899 498.749z"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="">+91 999999999</div>
+            <div class="text-end">
+              <svg
+                width="22px"
+                height="22px"
+                viewBox="0 0 32 32"
+                data-name="Layer 1"
+                id="Layer_1"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="#000000"
+              >
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g
+                  id="SVGRepo_tracerCarrier"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></g>
+                <g id="SVGRepo_iconCarrier">
+                  <path
+                    d="M16.58,19.1068l-12.69-8.0757A3,3,0,0,1,7.1109,5.97l9.31,5.9243L24.78,6.0428A3,3,0,0,1,28.22,10.9579Z"
+                    fill="#ea4435"
+                  ></path>
+                  <path
+                    d="M25.5,5.5h4a0,0,0,0,1,0,0v18a3,3,0,0,1-3,3h0a3,3,0,0,1-3-3V7.5a2,2,0,0,1,2-2Z"
+                    fill="#00ac47"
+                    transform="translate(53.0001 32.0007) rotate(180)"
+                  ></path>
+                  <path
+                    d="M29.4562,8.0656c-.0088-.06-.0081-.1213-.0206-.1812-.0192-.0918-.0549-.1766-.0823-.2652a2.9312,2.9312,0,0,0-.0958-.2993c-.02-.0475-.0508-.0892-.0735-.1354A2.9838,2.9838,0,0,0,28.9686,6.8c-.04-.0581-.09-.1076-.1342-.1626a3.0282,3.0282,0,0,0-.2455-.2849c-.0665-.0647-.1423-.1188-.2146-.1771a3.02,3.02,0,0,0-.24-.1857c-.0793-.0518-.1661-.0917-.25-.1359-.0884-.0461-.175-.0963-.267-.1331-.0889-.0358-.1837-.0586-.2766-.0859s-.1853-.06-.2807-.0777a3.0543,3.0543,0,0,0-.357-.036c-.0759-.0053-.1511-.0186-.2273-.018a2.9778,2.9778,0,0,0-.4219.0425c-.0563.0084-.113.0077-.1689.0193a33.211,33.211,0,0,0-.5645.178c-.0515.022-.0966.0547-.1465.0795A2.901,2.901,0,0,0,23.5,8.5v5.762l4.72-3.3043a2.8878,2.8878,0,0,0,1.2359-2.8923Z"
+                    fill="#ffba00"
+                  ></path>
+                  <path
+                    d="M5.5,5.5h0a3,3,0,0,1,3,3v18a0,0,0,0,1,0,0h-4a2,2,0,0,1-2-2V8.5a3,3,0,0,1,3-3Z"
+                    fill="#4285f4"
+                  ></path>
+                  <path
+                    d="M2.5439,8.0656c.0088-.06.0081-.1213.0206-.1812.0192-.0918.0549-.1766.0823-.2652A2.9312,2.9312,0,0,1,2.7426,7.32c.02-.0475.0508-.0892.0736-.1354A2.9719,2.9719,0,0,1,3.0316,6.8c.04-.0581.09-.1076.1342-.1626a3.0272,3.0272,0,0,1,.2454-.2849c.0665-.0647.1423-.1188.2147-.1771a3.0005,3.0005,0,0,1,.24-.1857c.0793-.0518.1661-.0917.25-.1359A2.9747,2.9747,0,0,1,4.3829,5.72c.089-.0358.1838-.0586.2766-.0859s.1853-.06.2807-.0777a3.0565,3.0565,0,0,1,.357-.036c.076-.0053.1511-.0186.2273-.018a2.9763,2.9763,0,0,1,.4219.0425c.0563.0084.113.0077.169.0193a2.9056,2.9056,0,0,1,.286.0888,2.9157,2.9157,0,0,1,.2785.0892c.0514.022.0965.0547.1465.0795a2.9745,2.9745,0,0,1,.3742.21A2.9943,2.9943,0,0,1,8.5,8.5v5.762L3.78,10.9579A2.8891,2.8891,0,0,1,2.5439,8.0656Z"
+                    fill="#c52528"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+            <div class="">abc@gmail.com</div>
+          </div>
+
+          <div class="row social-icons">
+            <div class="offset-sm-1 col-sm-10 col-md-10 offset-md-1">
+              <a href="#"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                  <g
+                    id="SVGRepo_tracerCarrier"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></g>
+                  <g id="SVGRepo_iconCarrier">
+                    <circle
+                      cx="16"
+                      cy="16"
+                      r="14"
+                      fill="url(#paint0_linear_87_7208)"
+                    ></circle>
+                    <path
+                      d="M21.2137 20.2816L21.8356 16.3301H17.9452V13.767C17.9452 12.6857 18.4877 11.6311 20.2302 11.6311H22V8.26699C22 8.26699 20.3945 8 18.8603 8C15.6548 8 13.5617 9.89294 13.5617 13.3184V16.3301H10V20.2816H13.5617V29.8345C14.2767 29.944 15.0082 30 15.7534 30C16.4986 30 17.2302 29.944 17.9452 29.8345V20.2816H21.2137Z"
+                      fill="white"
+                    ></path>
+                    <defs>
+                      <linearGradient
+                        id="paint0_linear_87_7208"
+                        x1="16"
+                        y1="2"
+                        x2="16"
+                        y2="29.917"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop stop-color="#18ACFE"></stop>
+                        <stop offset="1" stop-color="#0163E0"></stop>
+                      </linearGradient>
+                    </defs>
+                  </g>
+                </svg>
+              </a>
+            
+              <a href="#"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                  <g
+                    id="SVGRepo_tracerCarrier"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></g>
+                  <g id="SVGRepo_iconCarrier">
+                    <rect
+                      x="2"
+                      y="2"
+                      width="28"
+                      height="28"
+                      rx="6"
+                      fill="url(#paint0_radial_87_7153)"
+                    ></rect>
+                    <rect
+                      x="2"
+                      y="2"
+                      width="28"
+                      height="28"
+                      rx="6"
+                      fill="url(#paint1_radial_87_7153)"
+                    ></rect>
+                    <rect
+                      x="2"
+                      y="2"
+                      width="28"
+                      height="28"
+                      rx="6"
+                      fill="url(#paint2_radial_87_7153)"
+                    ></rect>
+                    <path
+                      d="M23 10.5C23 11.3284 22.3284 12 21.5 12C20.6716 12 20 11.3284 20 10.5C20 9.67157 20.6716 9 21.5 9C22.3284 9 23 9.67157 23 10.5Z"
+                      fill="white"
+                    ></path>
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M16 21C18.7614 21 21 18.7614 21 16C21 13.2386 18.7614 11 16 11C13.2386 11 11 13.2386 11 16C11 18.7614 13.2386 21 16 21ZM16 19C17.6569 19 19 17.6569 19 16C19 14.3431 17.6569 13 16 13C14.3431 13 13 14.3431 13 16C13 17.6569 14.3431 19 16 19Z"
+                      fill="white"
+                    ></path>
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M6 15.6C6 12.2397 6 10.5595 6.65396 9.27606C7.2292 8.14708 8.14708 7.2292 9.27606 6.65396C10.5595 6 12.2397 6 15.6 6H16.4C19.7603 6 21.4405 6 22.7239 6.65396C23.8529 7.2292 24.7708 8.14708 25.346 9.27606C26 10.5595 26 12.2397 26 15.6V16.4C26 19.7603 26 21.4405 25.346 22.7239C24.7708 23.8529 23.8529 24.7708 22.7239 25.346C21.4405 26 19.7603 26 16.4 26H15.6C12.2397 26 10.5595 26 9.27606 25.346C8.14708 24.7708 7.2292 23.8529 6.65396 22.7239C6 21.4405 6 19.7603 6 16.4V15.6ZM15.6 8H16.4C18.1132 8 19.2777 8.00156 20.1779 8.0751C21.0548 8.14674 21.5032 8.27659 21.816 8.43597C22.5686 8.81947 23.1805 9.43139 23.564 10.184C23.7234 10.4968 23.8533 10.9452 23.9249 11.8221C23.9984 12.7223 24 13.8868 24 15.6V16.4C24 18.1132 23.9984 19.2777 23.9249 20.1779C23.8533 21.0548 23.7234 21.5032 23.564 21.816C23.1805 22.5686 22.5686 23.1805 21.816 23.564C21.5032 23.7234 21.0548 23.8533 20.1779 23.9249C19.2777 23.9984 18.1132 24 16.4 24H15.6C13.8868 24 12.7223 23.9984 11.8221 23.9249C10.9452 23.8533 10.4968 23.7234 10.184 23.564C9.43139 23.1805 8.81947 22.5686 8.43597 21.816C8.27659 21.5032 8.14674 21.0548 8.0751 20.1779C8.00156 19.2777 8 18.1132 8 16.4V15.6C8 13.8868 8.00156 12.7223 8.0751 11.8221C8.14674 10.9452 8.27659 10.4968 8.43597 10.184C8.81947 9.43139 9.43139 8.81947 10.184 8.43597C10.4968 8.27659 10.9452 8.14674 11.8221 8.0751C12.7223 8.00156 13.8868 8 15.6 8Z"
+                      fill="white"
+                    ></path>
+                    <defs>
+                      <radialGradient
+                        id="paint0_radial_87_7153"
+                        cx="0"
+                        cy="0"
+                        r="1"
+                        gradientUnits="userSpaceOnUse"
+                        gradientTransform="translate(12 23) rotate(-55.3758) scale(25.5196)"
+                      >
+                        <stop stop-color="#B13589"></stop>
+                        <stop offset="0.79309" stop-color="#C62F94"></stop>
+                        <stop offset="1" stop-color="#8A3AC8"></stop>
+                      </radialGradient>
+                      <radialGradient
+                        id="paint1_radial_87_7153"
+                        cx="0"
+                        cy="0"
+                        r="1"
+                        gradientUnits="userSpaceOnUse"
+                        gradientTransform="translate(11 31) rotate(-65.1363) scale(22.5942)"
+                      >
+                        <stop stop-color="#E0E8B7"></stop>
+                        <stop offset="0.444662" stop-color="#FB8A2E"></stop>
+                        <stop offset="0.71474" stop-color="#E2425C"></stop>
+                        <stop
+                          offset="1"
+                          stop-color="#E2425C"
+                          stop-opacity="0"
+                        ></stop>
+                      </radialGradient>
+                      <radialGradient
+                        id="paint2_radial_87_7153"
+                        cx="0"
+                        cy="0"
+                        r="1"
+                        gradientUnits="userSpaceOnUse"
+                        gradientTransform="translate(0.500002 3) rotate(-8.1301) scale(38.8909 8.31836)"
+                      >
+                        <stop offset="0.156701" stop-color="#406ADC"></stop>
+                        <stop offset="0.467799" stop-color="#6A45BE"></stop>
+                        <stop
+                          offset="1"
+                          stop-color="#6A45BE"
+                          stop-opacity="0"
+                        ></stop>
+                      </radialGradient>
+                    </defs>
+                  </g>
+                </svg>
+              </a>
+            
+              <a href="#"
+                ><svg
+                  width="24"
+                  height="24"
+                  version="1.1"
+                  id="Icons"
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  viewBox="0 0 32 32"
+                  xml:space="preserve"
+                  fill="#000000"
+                >
+                  <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                  <g
+                    id="SVGRepo_tracerCarrier"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></g>
+                  <g id="SVGRepo_iconCarrier">
+                    <style type="text/css">
+                      .st0 {
+                        fill: #ffffff;
+                      }
+                      .st1 {
+                        fill: #3a559f;
+                      }
+                      .st2 {
+                        fill: #f4f4f4;
+                      }
+                      .st3 {
+                        fill: #ff0084;
+                      }
+                      .st4 {
+                        fill: #0063db;
+                      }
+                      .st5 {
+                        fill: #00aced;
+                      }
+                      .st6 {
+                        fill: #ffec06;
+                      }
+                      .st7 {
+                        fill: #ff0000;
+                      }
+                      .st8 {
+                        fill: #25d366;
+                      }
+                      .st9 {
+                        fill: #0088ff;
+                      }
+                      .st10 {
+                        fill: #314358;
+                      }
+                      .st11 {
+                        fill: #ee6996;
+                      }
+                      .st12 {
+                        fill: #01aef3;
+                      }
+                      .st13 {
+                        fill: #fffeff;
+                      }
+                      .st14 {
+                        fill: #f06a35;
+                      }
+                      .st15 {
+                        fill: #00adef;
+                      }
+                      .st16 {
+                        fill: #1769ff;
+                      }
+                      .st17 {
+                        fill: #1ab7ea;
+                      }
+                      .st18 {
+                        fill: #6001d1;
+                      }
+                      .st19 {
+                        fill: #e41214;
+                      }
+                      .st20 {
+                        fill: #05ce78;
+                      }
+                      .st21 {
+                        fill: #7b519c;
+                      }
+                      .st22 {
+                        fill: #ff4500;
+                      }
+                      .st23 {
+                        fill: #00f076;
+                      }
+                      .st24 {
+                        fill: #ffc900;
+                      }
+                      .st25 {
+                        fill: #00d6ff;
+                      }
+                      .st26 {
+                        fill: #ff3a44;
+                      }
+                      .st27 {
+                        fill: #ff6a36;
+                      }
+                      .st28 {
+                        fill: #0061fe;
+                      }
+                      .st29 {
+                        fill: #f7981c;
+                      }
+                      .st30 {
+                        fill: #ee1b22;
+                      }
+                      .st31 {
+                        fill: #ef3561;
+                      }
+                      .st32 {
+                        fill: none;
+                        stroke: #ffffff;
+                        stroke-width: 2;
+                        stroke-miterlimit: 10;
+                      }
+                      .st33 {
+                        fill: #0097d3;
+                      }
+                      .st34 {
+                        fill: #01308a;
+                      }
+                      .st35 {
+                        fill: #019cde;
+                      }
+                      .st36 {
+                        fill: #ffd049;
+                      }
+                      .st37 {
+                        fill: #16a05d;
+                      }
+                      .st38 {
+                        fill: #4486f4;
+                      }
+                      .st39 {
+                        fill: none;
+                      }
+                      .st40 {
+                        fill: #34a853;
+                      }
+                      .st41 {
+                        fill: #4285f4;
+                      }
+                      .st42 {
+                        fill: #fbbc05;
+                      }
+                      .st43 {
+                        fill: #ea4335;
+                      }
+                    </style>
+                    <circle class="st0" cx="16" cy="16" r="15"></circle>
+                    <path
+                      class="st30"
+                      d="M16,1C7.7,1,1,7.7,1,16c0,5.9,3.5,11.1,8.5,13.5c0-1.3,0.1-2.4,0.3-3.3l1.9-8c-0.1-0.4-0.5-1.2-0.5-2.4 c0-2.5,1.5-4.4,3.4-4.4c1.5,0,2.5,1.1,2.5,2.8c0,1-0.4,2.1-0.8,3.4c-0.2,0.7-0.4,1.4-0.6,2.1c-0.1,0.6,0,1.1,0.3,1.6 c0.4,0.5,0.9,0.7,1.6,0.7c2.4,0,4.3-3.2,4.3-7.5c0-3.2-2.2-5.2-5.7-5.2c-4.5,0-6.9,3.4-6.9,6.7c0,1.1,0.3,1.9,0.9,2.6 c0.3,0.4,0.5,0.7,0.3,1.3l-0.3,1.2c-0.1,0.3-0.3,0.6-0.5,0.7c-0.3,0.1-0.6,0.1-0.9,0c-2.1-0.9-3.4-3.2-3.4-6.2 c0-4.9,4.2-9.9,11.2-9.9c6.3,0,10,4.6,10,9.1c0,6.2-3.6,10.8-8.6,10.8c-1.3,0-2.6-0.5-3.4-1.3c-0.3,1.1-0.7,2.7-0.8,3.2 c-0.3,1.2-1,2.4-1.5,3.2c1.2,0.3,2.4,0.5,3.7,0.5c8.3,0,15-6.7,15-15S24.3,1,16,1z"
+                    ></path>
+                  </g>
+                </svg>
+              </a>
+            
+              <a href="#"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 16 16"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                >
+                  <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                  <g
+                    id="SVGRepo_tracerCarrier"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></g>
+                  <g id="SVGRepo_iconCarrier">
+                    <path
+                      fill="red"
+                      d="M14.712 4.633a1.754 1.754 0 00-1.234-1.234C12.382 3.11 8 3.11 8 3.11s-4.382 0-5.478.289c-.6.161-1.072.634-1.234 1.234C1 5.728 1 8 1 8s0 2.283.288 3.367c.162.6.635 1.073 1.234 1.234C3.618 12.89 8 12.89 8 12.89s4.382 0 5.478-.289a1.754 1.754 0 001.234-1.234C15 10.272 15 8 15 8s0-2.272-.288-3.367z"
+                    ></path>
+                    <path
+                      fill="#ffffff"
+                      d="M6.593 10.11l3.644-2.098-3.644-2.11v4.208z"
+                    ></path>
+                  </g>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-8 col-lg-2 col-md-3  mb-5">
+          <p class="h5 mb-4">Information</p>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item border-0"><a href="#">About Us</a></li>
+            <li class="list-group-item border-0"><a href="#">Contact Us</a></li>
+            <li class="list-group-item border-0">
+              <a href="#">Professional Tutorials</a>
+            </li>
+            <li class="list-group-item border-0">
+              <a href="#">Free Tutorials</a>
+            </li>
+            <li class="list-group-item border-0"><a href="#">FAQs</a></li>
+            <li class="list-group-item border-0"><a href="#">Blogs</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-8 col-lg-2 col-md-3  mb-5">
+          <p class="h5 mb-4">Policies</p>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item border-0">
+              <a href="#">Privacy Policy</a>
+            </li>
+            <li class="list-group-item border-0">
+              <a href="#">Refund Policy</a>
+            </li>
+            <li class="list-group-item border-0">
+              <a href="#">Terms of Service</a>
+            </li>
+            <li class="list-group-item border-0">
+              <a href="#">Shipping Policy</a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-sm-8 col-lg-4 col-md-6  mb-5">
+          <p class="h5 mb-4">Newsletter</p>
+          <p>
+            A short sentence describing what someone will receive by subscribing
+          </p>
+          <div class="mt-4">
+            <div class="input-group mb-3 email-input">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Your e-mail"
+              />
+              <button class="input-group-text btn bg-white" id="basic-addon2">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  class="bi bi-arrow-right"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 copyright-text">
+          <span class="text-sm" style="color: #fff"
+            >© Copyright 2024 Papericious. All Rights Reserved</span
+          >
+        </div>
+      </div>
+    </div>
+    <!-- Footer End -->
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
